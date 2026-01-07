@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rajashree | Portfolio</title>
+  <style>
+    :root {
+      --primary: #ff007a;
+      --secondary: #00d4ff;
+      --accent: #ffcc00;
+      --bg: #0a0a0a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Moving Colorful Background */
+    body {
+      background: var(--bg);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 0, 122, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 20%);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Animated Header with Multi-color Gradient */
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      text-align: center;
+      clip-path: ellipse(150% 100% at 50% 0%);
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header h1 {
+      font-size: 4.5rem;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+    }
+
+    header p {
+      font-size: 1.5rem;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 10px 20px;
+      border-radius: 50px;
+      backdrop-filter: blur(5px);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 20px;
+      text-align: center;
+      z-index: 1000;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+      text-shadow: 0 0 10px var(--secondary);
+    }
+
+    section {
+      padding: 100px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    h2 {
+      font-size: 3rem;
+      margin-bottom: 40px;
+      text-align: center;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    /* Rainbow Skill Tags */
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .skill-box {
+      padding: 15px 30px;
+      border-radius: 15px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      transition: 0.5s;
+      border: 2px solid transparent;
+    }
+
+    /* Individual Skill Colors */
+    .java { background: #f89820; color: #000; }
+    .aws { background: #232f3e; color: #ff9900; border: 2px solid #ff9900; }
+    .cloud { background: #00aaff; color: #fff; }
+    .oop { background: #9b59b6; color: #fff; }
+    .html-css { background: linear-gradient(to right, #e34c26, #264de4); color: #fff; }
+
+    .skill-box:hover {
+      transform: scale(1.2) rotate(5deg);
+      box-shadow: 0 0 25px rgba(255,255,255,0.5);
+    }
+
+    /* Neon Glass Project Cards */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: 0.4s;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .project-card:nth-child(1) { border-top: 5px solid var(--primary); }
+    .project-card:nth-child(2) { border-top: 5px solid var(--secondary); }
+    .project-card:nth-child(3) { border-top: 5px solid var(--accent); }
+
+    .project-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-15px);
+    }
+
+    .project-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+      color: #fff;
+    }
+
+    /* Flashy Contact Buttons */
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      color: #fff;
+      font-size: 1.2rem;
+      transition: 0.4s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-email { background: var(--primary); box-shadow: 0 0 20px var(--primary); }
+    .btn-linkedin { background: #0077b5; box-shadow: 0 0 20px #0077b5; }
+    .btn-github { background: #333; border: 1px solid #fff; }
+
+    .btn:hover {
+      transform: translateY(-5px) scale(1.1);
+      filter: brightness(1.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px;
+      background: #000;
+      color: #555;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Rajashree</h1>
+    <p>Cloud Engineer | Java Specialist | AWS Explorer</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about">
+    <h2>About My Journey</h2>
+    <p style="text-align: center; font-size: 1.4rem; line-height: 1.8;">
+      I'm a tech enthusiast who loves the intersection of <span style="color: var(--secondary);">Code</span> and <span style="color: var(--primary);">Cloud</span>. 
+      From building complex Java applications to exploring the vast universe of AWS, I am on a mission to build the future.
+    </p>
+  </section>
+
+  <section id="skills">
+    <h2>Superpowers</h2>
+    <div class="skills-container">
+      <div class="skill-box java">Java (Core)</div>
+      <div class="skill-box aws">AWS Cloud</div>
+      <div class="skill-box cloud">EC2 & S3</div>
+      <div class="skill-box oop">Object Oriented Programming</div>
+      <div class="skill-box html-css">HTML5 & CSS3</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Creative Works</h2>
+    <div class="projects">
+      <div class="project-card">
+        <h3>Student Management</h3>
+        <p>A high-performance Java console application managing student data with full CRUD functionality.</p>
+      </div>
+      <div class="project-card">
+        <h3>Smart Banking</h3>
+        <p>A secure banking simulator built with Java, focusing on transaction logic and account security.</p>
+      </div>
+      <div class="project-card">
+        <h3>AWS Infrastructure</h3>
+        <p>Setting up scalable cloud environments using EC2, S3, and IAM security protocols.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Let's Connect</h2>
+    <div class="contact-links">
+      <a href="mailto:yourmail@example.com" class="btn btn-email">Send Email</a>
+      <a href="https://linkedin.com/in/yourprofile" class="btn btn-linkedin">LinkedIn</a>
+      <a href="https://github.com/yourusername" class="btn btn-github">GitHub</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Rajashree Rajeshkumar • Designed for the Future</p>
+  </footer>
+
+</body>
+</html>
